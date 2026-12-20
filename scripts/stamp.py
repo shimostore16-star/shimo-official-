@@ -31,7 +31,7 @@ def main() -> None:
 
     files = sorted(
         p for p in INPUT_DIR.iterdir()
-        if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS and not p.name.startswith(".")
+        if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS
     )
 
     if not files:
@@ -40,17 +40,20 @@ def main() -> None:
 
     for src in files:
         with Image.open(src) as raw_product:
-            product = raw_product.convert("RGBA")
-            fitted = ImageOps.contain(product, (box_w, box_h), Image.Resampling.LANCZOS)
+            product = ImageOps.exif_transpose(raw_product).convert("RGBA")
+            fitted = ImageOps.fit(
+                product,
+                (box_w, box_h),
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.5),
+            )
 
         canvas = Image.new("RGBA", (SIZE, SIZE), (255, 255, 255, 255))
-        x = BOX_LEFT + (box_w - fitted.width) // 2
-        y = BOX_TOP + (box_h - fitted.height) // 2
-        canvas.alpha_composite(fitted, (x, y))
+        canvas.alpha_composite(fitted, (BOX_LEFT, BOX_TOP))
         canvas.alpha_composite(frame, (0, 0))
 
         out_path = OUTPUT_DIR / f"{src.stem}.png"
-        canvas.convert("RGB").save(out_path, format="PNG", optimize=True)
+        canvas.convert("RGB").save(out_path, format="PNG")
         print(f"Stamped: {src.name} -> {out_path}")
 
 
