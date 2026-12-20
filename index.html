@@ -3,36 +3,424 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shimo Official | قريباً</title>
+  <title>Shimo — كل ما تحتاجه على شيمو موجود</title>
   <style>
+    :root {
+      --bg: #0c0d12;
+      --surface: #151721;
+      --surface-2: #1d202e;
+      --text: #f5f6fa;
+      --muted: #a6acc4;
+      --accent: #ff3b8d;
+      --accent-2: #ff79b4;
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #29c48c;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 13, 18, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7a1c4b);
       display: grid;
       place-items: center;
-      padding: 24px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);
       color: #fff;
-      text-align: center;
+      font-size: 0.95rem;
     }
-    .box {
-      max-width: 460px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 20px;
-      padding: 32px 24px;
-      backdrop-filter: blur(8px);
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    h1 { font-size: 1.7rem; margin-bottom: 10px; }
-    p { font-size: 1rem; opacity: 0.96; line-height: 1.7; }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 44px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); margin-bottom: 8px; }
+    .hero .en { color: var(--accent-2); font-size: 1rem; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 720px; }
+
+    .shipping-bar {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section { padding: 28px 0; }
+    .section-title { font-size: 1.2rem; margin-bottom: 14px; }
+
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-cat { color: var(--accent-2); font-size: 0.8rem; }
+    .card-title { font-weight: 700; font-size: 1.02rem; }
+    .card-price { font-weight: 800; font-size: 1.05rem; }
+
+    .drawer {
+      position: fixed;
+      inset-inline-end: 0;
+      top: 0;
+      width: min(380px, 100%);
+      height: 100dvh;
+      background: var(--surface);
+      border-inline-start: 1px solid var(--border);
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 50;
+    }
+
+    .drawer.open { display: flex; }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .summary { border-top: 1px solid var(--border); padding-top: 12px; font-size: 0.95rem; }
+    .summary div { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .total { font-weight: 800; font-size: 1.08rem; }
+    .free { color: var(--ok); font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>Shimo Official</h1>
-    <p>المتجر قيد التجهيز حالياً داخل قطر — سنعلن عن الافتتاح قريباً.</p>
-  </div>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <span>Shimo</span>
+      </div>
+      <button class="btn" id="openCartBtn" type="button">السلة (0)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>كل ما تحتاجه على شيمو موجود انت تطلب و إحنا نوفر</h1>
+      <div class="en">Everything you need is on Shimo — you ask, we deliver.</div>
+      <p>ماركت بليس يجمع مختلف المستلزمات في مكان واحد لتوفير طلبك بسرعة ووضوح.</p>
+      <div class="shipping-bar">
+        <span id="shippingBanner">رسوم الشحن: 150 QAR — شحن مجاني للطلبات من 200 QAR فأعلى</span>
+        <span id="progressText">أضف منتجات لتفعيل الشحن المجاني</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap section">
+    <h2 class="section-title">الأقسام</h2>
+    <div class="cats" id="categoriesBar"></div>
+    <div class="grid" id="productsGrid"></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>عن Shimo:</strong> منصة ماركت بليس لتوفير المستلزمات اليومية والخاصة — كل ما تحتاجه على شيمو موجود انت تطلب و إحنا نوفر.
+    </div>
+  </footer>
+
+  <aside class="drawer" id="cartDrawer" aria-label="سلة الطلبات">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>سلة الطلبات</strong>
+      <button class="btn btn-ghost" id="closeCartBtn" type="button">إغلاق</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="summary">
+      <div><span>المجموع الفرعي</span><span id="subtotalVal">0 QAR</span></div>
+      <div><span>الشحن</span><span id="shippingVal">0 QAR</span></div>
+      <div class="total"><span>الإجمالي</span><span id="totalVal">0 QAR</span></div>
+    </div>
+    <button class="btn" id="checkoutBtn" type="button">تأكيد الطلب</button>
+  </aside>
+
+  <script>
+    const SHIPPING_FEE = 150;
+    const FREE_SHIPPING_THRESHOLD = 200;
+
+    const CATEGORIES = [
+      "الكل",
+      "الإلكترونيات",
+      "مستلزمات المنزل",
+      "المطبخ",
+      "الأزياء",
+      "الأحذية",
+      "العناية الشخصية",
+      "الرياضة",
+      "السيارات",
+      "الأطفال",
+      "المكتب والقرطاسية",
+      "الحديقة والرحلات",
+      "الهدايا",
+      "الإكسسوارات",
+      "أدوات متفرقة"
+    ];
+
+    // 14 قسماً فعلياً + "الكل" للعرض
+    const ACTIVE_CATEGORIES = CATEGORIES.slice(1);
+
+    const PRODUCTS = ACTIVE_CATEGORIES.map((category, idx) => ({
+      id: idx + 1,
+      category,
+      name: `منتج ${category} #${idx + 1}`,
+      price: idx % 2 === 0 ? 120 : 220
+    }));
+
+    let activeCategory = "الكل";
+    const cart = new Map();
+
+    const categoriesBar = document.getElementById("categoriesBar");
+    const productsGrid = document.getElementById("productsGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsEl = document.getElementById("cartItems");
+    const subtotalVal = document.getElementById("subtotalVal");
+    const shippingVal = document.getElementById("shippingVal");
+    const totalVal = document.getElementById("totalVal");
+    const progressText = document.getElementById("progressText");
+
+    function calcShipping(subtotal) {
+      if (subtotal === 0) return 0;
+      return subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+    }
+
+    function renderCategories() {
+      categoriesBar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-btn ${cat === activeCategory ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderProducts();
+        };
+        categoriesBar.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const list = activeCategory === "الكل"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      productsGrid.innerHTML = "";
+      list.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <div class="card-cat">${p.category}</div>
+            <div class="card-title">${p.name}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="card-price">${p.price} QAR</span>
+            <button class="btn" type="button" data-id="${p.id}">أضف</button>
+          </div>
+        `;
+        card.querySelector("button").onclick = () => addToCart(p.id);
+        productsGrid.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      const item = PRODUCTS.find((p) => p.id === id);
+      if (!item) return;
+      const current = cart.get(id);
+      cart.set(id, { ...item, qty: current ? current.qty + 1 : 1 });
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      const current = cart.get(id);
+      if (!current) return;
+      const nextQty = current.qty + delta;
+      if (nextQty <= 0) cart.delete(id);
+      else cart.set(id, { ...current, qty: nextQty });
+      renderCart();
+    }
+
+    function renderCart() {
+      const items = Array.from(cart.values());
+      const count = items.reduce((acc, i) => acc + i.qty, 0);
+      const subtotal = items.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const shipping = calcShipping(subtotal);
+      const total = subtotal + shipping;
+
+      openCartBtn.textContent = `السلة (${count})`;
+
+      if (subtotal === 0) {
+        progressText.textContent = "أضف منتجات لتفعيل الشحن المجاني";
+      } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        progressText.textContent = "تم تفعيل الشحن المجاني";
+      } else {
+        progressText.textContent = `متبقي ${FREE_SHIPPING_THRESHOLD - subtotal} QAR للشحن المجاني`;
+      }
+
+      cartItemsEl.innerHTML = items.length
+        ? ""
+        : `<p style="color:var(--muted);">السلة فارغة.</p>`;
+
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div>
+            <div>${item.name}</div>
+            <small style="color:var(--muted);">${item.price} QAR</small>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-ghost" type="button" data-dec="${item.id}">-</button>
+            <span>${item.qty}</span>
+            <button class="btn btn-ghost" type="button" data-inc="${item.id}">+</button>
+          </div>
+        `;
+        row.querySelector("[data-dec]").onclick = () => changeQty(item.id, -1);
+        row.querySelector("[data-inc]").onclick = () => changeQty(item.id, 1);
+        cartItemsEl.appendChild(row);
+      });
+
+      subtotalVal.textContent = `${subtotal} QAR`;
+      if (subtotal === 0) {
+        shippingVal.textContent = "0 QAR";
+        shippingVal.className = "";
+      } else if (shipping === 0) {
+        shippingVal.textContent = "مجاني";
+        shippingVal.className = "free";
+      } else {
+        shippingVal.textContent = `${shipping} QAR`;
+        shippingVal.className = "";
+      }
+      totalVal.textContent = `${total} QAR`;
+    }
+
+    openCartBtn.onclick = () => cartDrawer.classList.add("open");
+    closeCartBtn.onclick = () => cartDrawer.classList.remove("open");
+    document.getElementById("checkoutBtn").onclick = () => {
+      if (cart.size === 0) return;
+      alert("تم تسجيل طلبك على Shimo.");
+    };
+
+    renderCategories();
+    renderProducts();
+    renderCart();
+  </script>
 </body>
 </html>
