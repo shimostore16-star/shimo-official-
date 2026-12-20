@@ -14,25 +14,28 @@ button{cursor:pointer;border:0}
 :focus-visible{outline:2px solid var(--warn);outline-offset:2px}
 .wrap{max-width:640px;margin:auto;padding:0 14px}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
-header small{color:#f9a8d4;font-size:13px}
-.head-actions{display:flex;align-items:center;gap:8px}
-.shimo-head-logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#1a2438;border:1px solid var(--pk2)}
+.head-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.shimo-mark{width:44px;height:44px;border-radius:12px;background:#2a1228;border:1px solid var(--pk);display:grid;place-items:center;flex:0 0 auto}
+.shimo-mark svg{width:30px;height:30px}
 .gear{width:42px;height:42px;border-radius:12px;background:#2a1a35;border:1px solid var(--pk2);font-size:19px}
 #menu{background:#111a2e;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;display:grid;gap:8px}
 #menu label{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;color:var(--mut)}
 #menu select{background:#1a2438;border:1px solid var(--line);border-radius:8px;padding:6px 8px;color:var(--tx)}
 #menu .info{border-top:1px solid var(--line);padding-top:8px;color:var(--mut);word-break:break-all}
 #menu a{color:#f9a8d4}
+.sup-btn{display:inline-flex;align-items:center;gap:6px;background:#2a1a35;border:1px solid var(--pk2);color:#f9a8d4;border-radius:10px;padding:6px 10px;font-weight:700;text-decoration:none}
 .exit-row{display:grid;gap:6px;padding-top:4px;border-top:1px solid var(--line)}
 nav{display:flex;gap:6px;margin:10px 0}
 nav button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-weight:600}
 nav button.on{background:var(--pk);border-color:var(--pk)}
 .hero{background:linear-gradient(135deg,#ec4899,#be185d);border-radius:18px;padding:16px;margin-bottom:10px;overflow:hidden}
 .hero h2{font-size:23px}.hero p{font-size:14px;opacity:.95}
-.shimo-hero-logo{width:76px;height:76px;object-fit:contain;float:inline-end;border-radius:14px;background:rgba(11,16,32,.35);padding:4px}
+.shimo-hero-mark{width:64px;height:64px;float:inline-end;border-radius:14px;background:rgba(11,16,32,.35);display:grid;place-items:center;border:1px solid rgba(255,255,255,.25)}
+.shimo-hero-mark svg{width:46px;height:46px}
 .search-box{display:flex;gap:8px;align-items:center;margin-bottom:10px}
 .search-box input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--tx)}
-.cam-btn{width:42px;height:42px;border-radius:12px;background:#2a3650;border:1px solid var(--line);font-size:18px;display:grid;place-items:center}
+.icon-btn{width:42px;height:42px;border-radius:12px;background:#2a3650;border:1px solid var(--line);font-size:18px;display:grid;place-items:center;flex:0 0 auto}
+.icon-btn.rec{background:#7f1d1d;border-color:#fca5a5}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tag{background:#3a2447;color:#f9a8d4;border-radius:99px;padding:2px 10px;font-size:12px}
@@ -71,15 +74,21 @@ nav button.on{background:var(--pk);border-color:var(--pk)}
 #err{background:#7f1d1d;border:2px solid #fca5a5;padding:12px 14px;margin:10px 14px;border-radius:12px}
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#f1f5f9;color:#0b1020;padding:8px 16px;border-radius:99px;font-weight:700;z-index:30;display:none;max-width:92vw;text-align:center}
 .closed-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;margin-top:24px;display:grid;gap:12px}
+video.cam-prev{width:100%;max-height:240px;object-fit:cover;border-radius:12px;background:#000;margin:8px 0}
 </style>
 </head>
 <body>
+<template id="shimoSvgTpl">
+  <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <path d="M40 16c-3-4-9-5-14-3-5 2-7 7-5 11 2 5 9 6 15 8 7 2 11 6 9 13-2 6-9 10-18 9-6-1-11-4-14-8" stroke="#ec4899" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M36 18v28M49 22v24M36 34h13" stroke="#f472b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</template>
 <div id="err" hidden><b id="errh"></b><div id="errm" style="font-size:13px;margin:4px 0 8px"></div><button class="btn" onclick="localStorage.removeItem(KEY);location.reload()" id="errb"></button></div>
 <div class="wrap">
   <header>
-    <div><small id="sub"></small></div>
     <div class="head-actions">
-      <img class="shimo-head-logo" src="shimo-logo.png" alt="SHIMO" onerror="this.style.display='none'">
+      <div class="shimo-mark" aria-label="SHIMO"></div>
       <button class="gear" data-a="menu" aria-label="Settings" aria-expanded="false">⚙️</button>
     </div>
   </header>
@@ -99,183 +108,9 @@ const EMAIL='support@shimo-official.example',LINK='https://shimo-official.vercel
 
 const COUNTRIES={qa:['قطر','Qatar','QAR'],sa:['السعودية','Saudi Arabia','SAR'],ae:['الإمارات','UAE','AED'],kw:['الكويت','Kuwait','KWD'],bh:['البحرين','Bahrain','BHD'],om:['عُمان','Oman','OMR']};
 const CUR={QAR:[1,'ر.ق'],SAR:[1.03,'ر.س'],AED:[1.01,'د.إ'],KWD:[.084,'د.ك'],BHD:[.103,'د.ب'],OMR:[.106,'ر.ع']};
-const CATS={all:['الكل','All'],women:['ملابس نسائية',"Women's Clothing"],pets:['مستلزمات الحيوانات الأليفة','Pet Supplies'],home:['المنزل والحدائق والأثاث','Home, Garden & Furniture'],beauty:['الصحة والجمال والشعر','Health, Beauty & Hair'],jewelry:['المجوهرات والساعات','Jewelry & Watches'],men:['ملابس رجالية',"Men's Clothing"],bags:['الحقائب والأحذية','Bags & Shoes'],kids:['الألعاب والأطفال والرضّع','Toys, Kids & Babies'],sports:['الرياضة والأنشطة الخارجية','Sports & Outdoors'],electronics:['الإلكترونيات الاستهلاكية','Consumer Electronics'],improvement:['تحسين المنزل','Home Improvement'],auto:['السيارات والدراجات النارية','Automobiles & Motorcycles'],phones:['الهواتف والإكسسوارات','Phones & Accessories'],computer:['الكمبيوتر والمكتب','Computer & Office']};
+const CATS={all:['الكل','All'],women:['ملابس نسائية',"Women's Clothing"],men:['ملابس رجالية',"Men's Clothing"],boys:['ملابس أولاد',"Boys' Clothing"],kids:['ملابس أطفال',"Kids' Clothing"],pets:['مستلزمات الحيوانات الأليفة','Pet Supplies'],home:['المنزل والحدائق والأثاث','Home, Garden & Furniture'],beauty:['الصحة والجمال والشعر','Health, Beauty & Hair'],jewelry:['المجوهرات والساعات','Jewelry & Watches'],bags:['الحقائب والأحذية','Bags & Shoes'],sports:['الرياضة والأنشطة الخارجية','Sports & Outdoors'],electronics:['الإلكترونيات الاستهلاكية','Consumer Electronics'],improvement:['تحسين المنزل','Home Improvement'],auto:['السيارات والدراجات النارية','Automobiles & Motorcycles'],phones:['الهواتف والإكسسوارات','Phones & Accessories'],computer:['الكمبيوتر والمكتب','Computer & Office']};
 const ICON={men:'👔',women:'👗',kids:'🧒',girls:'🎀',sport:'👟',casual:'👞',boot:'🥾',heel:'👠',sandal:'🩴',wm:'💼',ww:'👛',wk:'🧸',wb:'⚽',pk:'👝',hb:'👜',bp:'🎒'};
-const categoryOf=p=>p.c==='women'?'women':p.c==='men'?'men':['kids','girls','wk','wb'].includes(p.c)?'kids':p.c==='sport'?'sports':'bags';
+const categoryOf=p=>p.c==='women'?'women':p.c==='men'?'men':p.c==='wb'?'boys':['kids','girls','wk'].includes(p.c)?'kids':p.c==='sport'?'sports':'bags';
 const OF=[['توصيل من قطر {d}','Delivery from Qatar {d}'],['توصيل من قطر {d}','Delivery from Qatar {d}'],['توصيل من قطر {d}','Delivery from Qatar {d}']];
 const P=[
-[1,'men','قميص رجالي كلاسيك','Classic men’s shirt',95,'t',0,18,0,'spring'],[12,'men','تيشيرت رجالي قطن','Men’s cotton T-shirt',55,'t',0,40,1,'summer'],[13,'men','كنزة رجالية خفيفة','Men’s light sweater',130,'t',0,11,2,'autumn'],[2,'men','جاكيت رجالي','Men’s jacket',210,'ad',0,4,1,'winter'],
-[3,'women','فستان نسائي أنيق','Elegant women’s dress',180,'t',0,9,2,'summer'],[4,'women','عباية كاجوال','Casual abaya',220,'t',0,3,0,'spring'],[15,'women','كارديغان نسائي','Women’s cardigan',140,'t',0,15,1,'autumn'],[14,'women','معطف نسائي شتوي','Women’s winter coat',320,'ad',0,6,2,'winter'],
-[5,'kids','طقم أطفال قطني','Kids cotton set',75,'t',0,25,1,'summer'],[17,'kids','بدلة أطفال ربيعية','Kids spring outfit',90,'t',0,20,0,'spring'],[16,'kids','جاكيت أطفال شتوي','Kids winter jacket',120,'t',0,5,2,'winter'],[18,'girls','طقم بنات صيفي','Girls’ summer set',85,'t',0,22,1,'summer'],[6,'girls','فستان بنات','Girls’ dress',110,'ad',0,12,2,'spring'],[19,'girls','معطف بنات شتوي','Girls’ winter coat',150,'t',0,7,0,'winter'],
-[20,'sport','حذاء رياضي شبكي','Mesh sneakers',210,'t',0,16,1,'summer'],[7,'sport','حذاء جري رياضي','Running sneakers',260,'t',0,6,0,'autumn'],[21,'casual','حذاء كاجوال قماش','Canvas casual shoes',120,'t',0,19,2,'spring'],[8,'casual','حذاء كاجوال جلد','Leather casual shoes',190,'t',0,14,1,'autumn'],[22,'boot','بوت جلد خريفي','Autumn leather boots',240,'t',0,9,0,'autumn'],[9,'boot','بوت شتوي','Winter boots',280,'ad',0,5,2,'winter'],[23,'heel','كعب مفتوح صيفي','Summer open heels',150,'t',0,10,1,'summer'],[10,'heel','حذاء كعب عالي','High heels',170,'t',0,8,0,'spring'],[11,'sandal','صندل صيفي','Summer sandals',85,'t',0,2,1,'summer'],[24,'sandal','صندل مسطح ربيعي','Spring flat sandals',95,'t',0,13,2,'spring'],
-[25,'wm','محفظة رجالية جلد','Men’s leather wallet',90,'t',0,21,0,'winter'],[26,'ww','محفظة نسائية','Women’s wallet',110,'t',0,17,1,'spring'],[27,'wk','محفظة أطفال','Kids’ wallet',35,'t',0,30,2,'summer'],[28,'wb','محفظة أولاد','Boys’ wallet',45,'ad',0,24,0,'autumn'],[29,'pk','حقيبة جيب صغيرة','Pocket bag',70,'t',0,4,1,'spring'],[30,'hb','حقيبة يد نسائية','Women’s handbag',240,'t',0,8,2,'autumn'],[32,'hb','حقيبة يد شتوية','Winter handbag',260,'ad',0,3,0,'winter'],[31,'bp','حقيبة ظهر مدرسية','School backpack',160,'t',0,12,1,'autumn'],[33,'bp','حقيبة ظهر للسفر','Travel backpack',230,'t',0,9,2,'summer']
-].map(a=>({id:a[0],c:a[1],n:[a[2],a[3]],p:a[4],b:a[5],s:a[6],st:a[7],o:a[8],z:a[9]}));
-const PM=Object.fromEntries(P.map(p=>[p.id,p]));
-const SEAS={all:['كل المواسم','All seasons'],summer:['صيفي','Summer'],spring:['ربيعي','Spring'],autumn:['خريفي','Autumn'],winter:['شتوي','Winter']};
-const SI={all:'🗓️',summer:'☀️',spring:'🌸',autumn:'🍂',winter:'❄️'};
-const ST={all:['كل الطلبات','All orders'],processing:['قيد المعالجة','Processing'],shipped:['تم الشحن','Shipped'],delivered:['تم التوصيل','Delivered'],returns:['المرتجعات','Returns'],cancelled:['تم الإلغاء','Cancelled']};
-
-const T={
-store:['المتجر','Store'],orders:['الطلبات','Orders'],cart:['السلة','Cart'],lang:['اللغة','Language'],country:['البلد','Country'],cur:['العملة','Currency'],cat:['القسم','Category'],email:['الإيميل','Email'],link:['رابط المتجر','Store link'],est:['معاملات التحويل تقديرية للمعاينة فقط.','Conversion rates are estimates for preview only.'],
-mkt:['',''],h1:['تشكيلة مختارة','Curated selection'],h2:['الشحن {s} — التوصيل من قطر للزبون {d} — الحد الأدنى للطلب {m}','Shipping {s} — Delivery from Qatar {d} — Minimum order {m}'],ad:['إعلان','Ad'],trust:['موثوق','Trusted'],sold:['مبيعات','sold'],low:['باقي {n} فقط!','Only {n} left!'],add:['إضافة للسلة','Add to cart'],items:['منتج','items'],view:['عرض السلة','View cart'],
-need:['أضف {x} للوصول للحد الأدنى ({m})','Add {x} more to reach the {m} minimum'],ready:['الحد الأدنى مكتمل','Minimum met'],sub:['مجموع المنتجات','Subtotal'],del:['التوصيل من قطر','Delivery from Qatar'],tot:['الإجمالي','Total'],empty:['السلة فارغة — أضف منتجاً من المتجر','Your cart is empty — add a product from the store'],close:['إغلاق','Close'],added:['تمت الإضافة للسلة','Added to cart'],
-errh:['حدث خطأ في عرض الصفحة','The page failed to display'],reset:['إعادة ضبط البيانات المحلية','Reset local data'],search:['ابحث برقم الطلب أو اسم المنتج','Search by order number or product'],psearch:['ابحث باسم المنتج...','Search by product name...'],cam:['بحث بالصورة','Search by photo'],camDone:['تم اختيار الصورة — اكتب اسم المنتج للمطابقة','Photo selected — type product name to match'],
-guar:['ضمان الاستلام: إن لم يصل طلبك نعيد لك مبلغك.','Delivery guarantee: if your order doesn’t arrive, you get your money back.'],
-again:['الشراء مرة أخرى','Buy again'],refund:['تفاصيل الاسترداد','Refund details'],cancelB:['إلغاء (معاينة)','Cancel (preview)'],eta:['الوصول المتوقع','Estimated arrival'],dOn:['تم التوصيل في','Delivered on'],cod:['الدفع عند الاستلام.','Cash on delivery.'],codX:['أُلغي الطلب قبل الشحن.','Cancelled before shipping.'],retN:['المرتجع قيد المراجعة.','Return under review.'],noOrd:['لا توجد طلبات مطابقة','No matching orders'],reqR:['طلب استرداد (معاينة)','Request refund (preview)'],refAmt:['المبلغ القابل للاسترداد','Refundable amount'],refOnly:['يتاح طلب الاسترداد بعد التوصيل وخلال 30 يوماً.','Refunds can be requested after delivery, within 30 days.'],refSent:['تم تقديم طلب الاسترداد','Refund requested'],cancelled:['تم إلغاء الطلب','Order cancelled'],payM:['طريقة الدفع','Payment method'],pCod:['الدفع عند الاستلام','Cash on delivery'],pCard:['البطاقة (معاينة)','Card (preview)'],cardN:['دفع تجريبي بالبطاقة.','Test card payment.'],cardX:['أُلغي الطلب — لا خصم.','Cancelled — no charge.'],cardRef:['استرداد البطاقة تجريبي.','Card refunds are simulated.'],refCanC:['لا يوجد مبلغ للاسترداد.','Nothing to refund.'],confirm:['تأكيد الطلب (معاينة)','Confirm order (preview)'],noItems:['لا توجد منتجات مطابقة','No matching products'],placed:['تم إنشاء طلب تجريبي','Preview order created'],noCardData:['لا تُدخل بيانات بطاقة.','No card details collected.'],refCan:['لا يوجد مبلغ للاسترداد.','Nothing to refund.'],
-logout:['تسجيل الخروج','Log out'],closedTitle:['تم إغلاق الجلسة','Session closed'],closedMsg:['إذا لم يُغلق التطبيق تلقائياً، يمكنك إغلاق التبويب الآن.','If the app did not close automatically, you can close this tab now.'],reopen:['العودة للمتجر','Reopen store']
-};
-
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
-const seed=()=>[];
-
-let S={lang:'ar',country:'qa',cur:'QAR',cat:'all',tab:'store',ostat:'all',q:'',pq:'',cart:{},pay:'cod',season:'all',orders:seed(),menu:false,sheet:null,closed:false};
-const I=()=>S.lang==='ar'?0:1;
-const t=(k,v={})=>{let s=T[k][I()];for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
-const fmt=q=>{const [r,ar]=CUR[S.cur];const n=(q*r).toLocaleString('en-US',{minimumFractionDigits:r<.5?2:0,maximumFractionDigits:2});return S.lang==='ar'?n+' '+ar:n+' '+S.cur};
-const dfmt=s=>new Date(s+'T00:00:00').toLocaleDateString(S.lang==='ar'?'ar-QA-u-nu-latn':'en-GB',{day:'numeric',month:'long'});
-const count=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
-const subOf=c=>Object.entries(c).reduce((a,[id,q])=>a+(PM[id]?PM[id].p*q:0),0);
-const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',1800)};
-
-function load(){
-  try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)Object.assign(S,{lang:j.lang,country:j.country,cur:j.cur,cat:j.cat,cart:j.cart||{},pay:j.pay==='card'?'card':'cod',orders:Array.isArray(j.orders)?j.orders:[]})}catch(e){}
-  if(!COUNTRIES[S.country])S.country='qa';
-  S.cur=COUNTRIES[S.country][2];
-  if(!CATS[S.cat])S.cat='all';
-}
-function save(){
-  try{const {lang,country,cur,cat,cart,pay,orders}=S;localStorage.setItem(KEY,JSON.stringify({lang,country,cur,cat,cart,pay,orders}))}catch(e){}
-}
-
-function card(p){
-  const i=I();
-  const offer=OF[p.o][i].replace('{d}',fmt(DEL));
-  return `<article class="card"><div class="row"><span class="tag">${CATS[categoryOf(p)][i]}</span><span class="tag">${SI[p.z]} ${SEAS[p.z][i]}</span><span class="bd ${p.b}">${p.b==='ad'?t('ad'):t('trust')}</span></div><h3>${ICON[p.c]} ${p.n[i]}</h3><div class="meta"><span>0 ${t('sold')}</span></div>${p.st<=5?`<p class="low">${t('low',{n:p.st})}</p>`:''}<p class="offer">${offer}</p><div class="row foot"><b class="price">${fmt(p.p)}</b><span class="row"><button class="q" data-a="add" data-id="${p.id}">+</button><button class="btn" data-a="addt" data-id="${p.id}">${t('add')}</button></span></div></article>`;
-}
-
-function storeCards(){
-  const pq=S.pq.trim().toLowerCase();
-  const list=P.filter(p=>(S.cat==='all'||categoryOf(p)===S.cat)&&(S.season==='all'||p.z===S.season)&&(!pq||(p.n[0]+' '+p.n[1]).toLowerCase().includes(pq)));
-  return list.length?list.map(card).join(''):`<p class="note">${t('noItems')}</p>`;
-}
-
-function store(){
-  return `<section class="hero"><img class="shimo-hero-logo" src="shimo-logo.png" alt="SHIMO" onerror="this.style.display='none'"><h2>${t('h1')}</h2><p>${t('h2',{s:fmt(SHIPPING_FREE),d:fmt(DEL),m:fmt(MIN)})}</p></section><div class="search-box"><input id="pq" type="search" placeholder="${t('psearch')}" value="${esc(S.pq)}"><button class="cam-btn" type="button" data-a="cam" aria-label="${t('cam')}" title="${t('cam')}">📷</button></div><div class="tabs">${Object.keys(SEAS).map(k=>`<button class="${S.season===k?'on':''}" data-a="season" data-id="${k}">${SI[k]} ${SEAS[k][I()]}</button>`).join('')}</div><div id="plist">${storeCards()}</div>`;
-}
-
-const payOf=o=>o.pay==='card'?'card':'cod';
-const payLbl=o=>t(payOf(o)==='card'?'pCard':'pCod');
-const payNote=o=>{const c=payOf(o)==='card';return o.st==='cancelled'?t(c?'cardX':'codX'):o.st==='returns'?t('retN'):t(c?'cardN':'cod')};
-
-function ordersList(){
-  const i=I(),q=S.q.trim().toLowerCase();
-  const l=S.orders.filter(o=>(S.ostat==='all'||o.st===S.ostat)&&(!q||o.id.toLowerCase().includes(q)||Object.keys(o.it).some(id=>PM[id]&&(PM[id].n[0]+PM[id].n[1]).toLowerCase().includes(q))));
-  if(!l.length)return `<p class="note">${t('noOrd')}</p>`;
-  return l.map(o=>{
-    const sub=subOf(o.it);
-    const eta=(o.st==='processing'||o.st==='shipped')?`<p class="note">${t('eta')}: ${dfmt(o.d)}</p>`:o.st==='delivered'?`<p class="note">${t('dOn')}: ${dfmt(o.d)}</p>`:'';
-    return `<div class="card"><div class="row"><b>${o.id}</b><span class="st ${o.st}">${ST[o.st][i]}</span></div>${Object.entries(o.it).map(([id,n])=>PM[id]?`<div class="line"><span>${PM[id].n[i]} × ${n}</span><span>${fmt(PM[id].p*n)}</span></div>`:'').join('')}<div class="tot"><b>${t('tot')}</b><b>${fmt(sub+shipping())}</b></div>${eta}<p class="note">${payOf(o)==='card'?'💳':'💵'} ${t('payM')}: <b>${payLbl(o)}</b></p><p class="note">${payNote(o)}</p><div class="order-actions"><button class="btn" data-a="again" data-id="${o.id}">${t('again')}</button><button class="btn sec" data-a="refund" data-id="${o.id}">${t('refund')}</button>${o.st==='processing'?`<button class="btn dng" data-a="cancel" data-id="${o.id}">${t('cancelB')}</button>`:''}</div></div>`;
-  }).join('');
-}
-
-function orders(){
-  const i=I(),cnt=s=>s==='all'?S.orders.length:S.orders.filter(o=>o.st===s).length;
-  return `<div class="guar">${t('guar')}</div><div class="tabs">${Object.keys(ST).map(s=>`<button class="${S.ostat===s?'on':''}" data-a="ostat" data-id="${s}">${ST[s][i]} (${cnt(s)})</button>`).join('')}</div><input id="oq" type="search" placeholder="${t('search')}" value="${esc(S.q)}"><div id="olist">${ordersList()}</div>`;
-}
-
-function menu(){
-  const i=I(),opt=(o,v)=>Object.entries(o).map(([k,x])=>`<option value="${k}"${k===v?' selected':''}>${typeof x==='string'?x:x[i]}</option>`).join('');
-  const curs=Object.fromEntries(Object.keys(CUR).map(c=>[c,c+' ('+CUR[c][1]+')']));
-  return `<label>${t('lang')}<select data-s="lang"><option value="ar"${S.lang==='ar'?' selected':''}>العربية</option><option value="en"${S.lang==='en'?' selected':''}>English</option></select></label><label>${t('country')}<select id="countrySelect" data-s="country">${opt(COUNTRIES,S.country)}</select></label><label>${t('cur')}<select id="currencySelect" data-s="cur">${opt(curs,S.cur)}</select></label><label>${t('cat')}<select data-s="cat">${opt(CATS,S.cat)}</select></label><div class="exit-row"><button class="btn dng" type="button" data-a="logout">${t('logout')}</button></div><div class="info"><div>${t('email')}: <a href="mailto:${EMAIL}" dir="ltr">${EMAIL}</a></div><div>${t('link')}: <a href="${LINK}" dir="ltr">${LINK}</a></div><div style="margin-top:4px;font-size:12px">${t('est')}</div></div>`;
-}
-
-function cartSheet(){
-  const i=I(),sub=subOf(S.cart),n=count(),ids=Object.keys(S.cart).filter(id=>PM[id]);
-  return `<div class="row"><h2>🛒 ${t('cart')}</h2><button class="btn sec" data-a="close">${t('close')}</button></div>`+(ids.length?
-    ids.map(id=>`<div class="line"><div><div>${PM[id].n[i]}</div><small class="note">${fmt(PM[id].p)}</small></div><div class="qty"><button data-a="dec" data-id="${id}">−</button><b>${S.cart[id]}</b><button data-a="inc" data-id="${id}">+</button><button data-a="del" data-id="${id}">🗑️</button></div></div>`).join('')+
-    `<div class="tot" style="margin-top:8px"><span>${t('sub')}</span><span>${fmt(sub)}</span></div><div class="tot"><span>${t('del')}</span><span>${fmt(shipping())}</span></div><div class="tot"><b>${t('tot')}</b><b>${fmt(sub+shipping())}</b></div><p class="hint ${sub>=MIN?'ok':''}">${sub>=MIN?t('ready'):t('need',{x:fmt(MIN-sub),m:fmt(MIN)})}</p><div class="pay"><b>${t('payM')}</b><div class="payopts"><button class="${S.pay!=='card'?'on':''}" data-a="pay" data-id="cod">💵 ${t('pCod')}</button><button class="${S.pay==='card'?'on':''}" data-a="pay" data-id="card">💳 ${t('pCard')}</button></div>${S.pay==='card'?`<p class="note">${t('noCardData')}</p>`:''}</div><button class="btn" style="width:100%;margin-top:8px;padding:10px" data-a="place" ${sub>=MIN&&n?'':'disabled'}>${t('confirm')}</button>`
-    :`<p class="note" style="padding:16px 0">${t('empty')}</p>`);
-}
-
-function refundSheet(o){
-  const i=I(),amt=subOf(o.it)+shipping();
-  const body=o.st==='delivered'?`<button class="btn" data-a="reqr" data-id="${o.id}">${t('reqR')}</button>`:o.st==='returns'?`<p class="note">${t('refSent')} — ${t('retN')}</p>`:o.st==='cancelled'?`<p class="note">${t(o.pay==='card'?'refCanC':'refCan')}</p>`:`<p class="note">${t('refOnly')}</p>`;
-  return `<div class="row"><h2>${t('refund')}</h2><button class="btn sec" data-a="close">${t('close')}</button></div><p class="note">${o.id} — <span class="st ${o.st}">${ST[o.st][i]}</span></p><p class="note">${payOf(o)==='card'?'💳':'💵'} ${t('payM')}: <b>${payLbl(o)}</b></p>${payOf(o)==='card'?`<p class="note">${t('cardRef')}</p>`:''}<div class="tot"><span>${t('refAmt')}</span><b>${o.st==='cancelled'?fmt(0):fmt(amt)}</b></div><div style="margin-top:10px">${body}</div>`;
-}
-
-function render(){
-  try{
-    document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';$('err').hidden=true;
-    if(S.closed){
-      $('menu').hidden=true;$('nav').innerHTML='';$('bar').hidden=true;$('sheet').innerHTML='';
-      $('view').innerHTML=`<div class="closed-box"><img src="shimo-logo.png" alt="SHIMO" style="width:72px;height:72px;object-fit:contain;margin:auto" onerror="this.style.display='none'"><h2>${t('closedTitle')}</h2><p class="note">${t('closedMsg')}</p><button class="btn" data-a="reopen">${t('reopen')}</button></div>`;
-      return;
-    }
-    $('bar').hidden=false;
-    const i=I();
-    $('sub').textContent=COUNTRIES[S.country][i];
-    $('nav').innerHTML=['store','orders'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}">${t(k)}</button>`).join('')+`<button data-a="cart">🛒 ${t('cart')} (${count()})</button>`;
-    $('menu').hidden=!S.menu;if(S.menu)$('menu').innerHTML=menu();
-    document.querySelector('.gear').setAttribute('aria-expanded',S.menu);
-    $('view').innerHTML=S.tab==='orders'?orders():store();
-    const sub=subOf(S.cart),n=count(),ok=n&&sub>=MIN;
-    $('bar').innerHTML=`<div><b>🛒 ${t('cart')}: ${n} ${t('items')} — ${fmt(sub)}</b><div class="hint ${ok?'ok':''}">${ok?t('ready'):t('need',{x:fmt(Math.max(0,MIN-sub)),m:fmt(MIN)})}</div><div class="bb"><button class="btn sec" data-a="cart">🛒 ${t('view')}</button></div></div>`;
-    let h='';
-    if(S.sheet==='cart')h=cartSheet();
-    else if(S.sheet&&S.sheet.r){const o=S.orders.find(x=>x.id===S.sheet.r);if(o)h=refundSheet(o)}
-    $('sheet').innerHTML=h?`<div class="ov" data-a="close"><div class="modal" data-a="stop" role="dialog" aria-modal="true">${h}</div></div>`:'';
-    save();
-  }catch(e){
-    $('err').hidden=false;$('errh').textContent=t('errh');$('errm').textContent=String(e&&e.message||e);$('errb').textContent=t('reset');
-  }
-}
-
-const A={
-  menu(){S.menu=!S.menu},tab(id){S.tab=id},cart(){S.sheet='cart'},close(){S.sheet=null},stop(){},
-  cam(){$('camInput').click()},
-  add(id){S.cart[id]=(S.cart[id]||0)+1},addt(id){S.cart[id]=(S.cart[id]||0)+1;toast(t('added'))},
-  inc(id){S.cart[id]=(S.cart[id]||0)+1},dec(id){if((S.cart[id]||0)>1)S.cart[id]--;else delete S.cart[id]},del(id){delete S.cart[id]},
-  ostat(id){S.ostat=id},again(id){const o=S.orders.find(x=>x.id===id);if(!o)return;for(const p in o.it)S.cart[p]=(S.cart[p]||0)+o.it[p];S.sheet='cart'},
-  refund(id){S.sheet={r:id}},reqr(id){const o=S.orders.find(x=>x.id===id);if(o&&o.st==='delivered'){o.st='returns';toast(t('refSent'))}},
-  cancel(id){const o=S.orders.find(x=>x.id===id);if(o&&o.st==='processing'){o.st='cancelled';toast(t('cancelled'))}},
-  season(id){S.season=SEAS[id]?id:'all'},pay(id){S.pay=id==='card'?'card':'cod'},
-  logout(){
-    S.cart={};S.menu=false;S.sheet=null;S.closed=true;
-    try{localStorage.removeItem(KEY)}catch(e){}
-    try{window.close()}catch(e){}
-    try{self.close()}catch(e){}
-  },
-  reopen(){S.closed=false;save()},
-  place(){
-    if(!count()||subOf(S.cart)<MIN)return;
-    const nums=S.orders.map(o=>parseInt(String(o.id).replace(/\D/g,''),10)||0);
-    S.orders.unshift({id:'SH-'+(Math.max(1000,...nums)+1),st:'processing',it:{...S.cart},d:day(4),pay:S.pay});
-    S.cart={};S.sheet=null;S.tab='orders';S.ostat='all';S.q='';toast(t('placed'));
-  }
-};
-
-document.addEventListener('click',e=>{
-  if(S.menu&&!e.target.closest('#menu,[data-a=menu]')){S.menu=false;render()}
-  const el=e.target.closest('[data-a]');if(!el||!A[el.dataset.a])return;
-  const id=el.dataset.id;A[el.dataset.a](/^\d+$/.test(id||'')?+id:id);render();
-});
-document.addEventListener('change',e=>{
-  if(e.target.id==='camInput'){if(e.target.files&&e.target.files.length){toast(t('camDone'));const p=$('pq');if(p)p.focus()}return}
-  const k=e.target.dataset&&e.target.dataset.s;if(!k)return;
-  S[k]=e.target.value;
-  if(k==='country'){S.cur=COUNTRIES[S.country][2];const cs=$('currencySelect');if(cs)cs.value=S.cur}
-  S.menu=false;render();
-});
-document.addEventListener('input',e=>{
-  if(e.target.id==='pq'){S.pq=e.target.value;try{$('plist').innerHTML=storeCards()}catch(x){render()};return}
-  if(e.target.id!=='oq')return;
-  S.q=e.target.value;try{$('olist').innerHTML=ordersList()}catch(x){render()}
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(S.menu||S.sheet)){S.menu=false;S.sheet=null;render()}});
-
-load();render();
-</script>
-</body>
-</html>
+[1,'men','قميص رجالي كلاسيك','Classic men’s shirt',95,'t',0,18,0,'spring'],[12,'men','تيشيرت رجالي قطن','Men’s cotton T-shirt',55,'t',0,40,1,'summer'],[13,'men','كنزة رجالية خفيفة','Men’s light sweater',130,'t',0,11,2,'autumn'],[2,'men','جاكيت رجالي','Men’s jacket',210,'ad
