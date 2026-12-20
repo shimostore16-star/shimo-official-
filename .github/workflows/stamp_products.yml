@@ -6,6 +6,7 @@ on:
       - "inputs/**"
       - "assets/frame.png"
       - "scripts/stamp.py"
+      - "scripts/make_frame.py"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Create frame if missing
+        run: python scripts/make_frame.py
+
       - name: Stamp product images
         run: python scripts/stamp.py
 
@@ -33,10 +37,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A outputs/
+          git add -A assets/ outputs/
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: stamp marketplace product images"
+            git commit -m "chore: generate frame and stamp product images"
             git push
           fi
