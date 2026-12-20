@@ -19,3 +19,4 @@ draw.rectangle([24, SIZE - 128, SIZE - 24, SIZE - 24], fill=(18, 24, 38, 255))
 
 img.save(out, format="PNG")
 print("Created", out)
+# trigger workflow
