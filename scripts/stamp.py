@@ -7,9 +7,9 @@ OUTPUT_DIR = Path("outputs")
 FRAME_PATH = Path("assets/frame.png")
 
 BOX_LEFT = 140
-BOX_TOP = 160
+BOX_TOP = 148
 BOX_RIGHT = 940
-BOX_BOTTOM = 920
+BOX_BOTTOM = 932
 
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
 
