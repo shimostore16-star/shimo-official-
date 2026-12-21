@@ -6,12 +6,24 @@ INPUT_DIR = Path("inputs")
 OUTPUT_DIR = Path("outputs")
 FRAME_PATH = Path("assets/frame.png")
 
-BOX_LEFT = 140
-BOX_TOP = 148
-BOX_RIGHT = 940
-BOX_BOTTOM = 932
+BOX_LEFT = 40
+BOX_TOP = 40
+BOX_RIGHT = 1040
+BOX_BOTTOM = 1040
 
 SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+def make_frame_transparent_center(raw_frame: Image.Image) -> Image.Image:
+    frame = raw_frame.convert("RGBA").resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    pixels = frame.load()
+    for y in range(SIZE):
+        for x in range(SIZE):
+            r, g, b, a = pixels[x, y]
+            # تفريغ المنطقة البيضاء الداخلية مع الإبقاء على الحواف الداكنة
+            if r >= 242 and g >= 242 and b >= 242:
+                pixels[x, y] = (r, g, b, 0)
+    return frame
 
 
 def main() -> None:
@@ -22,12 +34,10 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     with Image.open(FRAME_PATH) as raw_frame:
-        frame = raw_frame.convert("RGBA").resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+        frame = make_frame_transparent_center(raw_frame)
 
     box_w = BOX_RIGHT - BOX_LEFT
     box_h = BOX_BOTTOM - BOX_TOP
-    if box_w <= 0 or box_h <= 0:
-        raise ValueError("Invalid product box coordinates.")
 
     files = sorted(
         p for p in INPUT_DIR.iterdir()
