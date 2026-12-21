@@ -4,9 +4,7 @@ on:
   push:
     paths:
       - "inputs/**"
-      - "assets/frame.png"
       - "scripts/stamp.py"
-      - "scripts/make_frame.py"
   workflow_dispatch:
 
 permissions:
@@ -22,25 +20,22 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Create frame if missing
-        run: python scripts/make_frame.py
+      - name: Install Pillow
+        run: python -m pip install --upgrade pip && pip install pillow
 
       - name: Stamp product images
         run: python scripts/stamp.py
 
-      - name: Commit stamped outputs
+      - name: Commit and push outputs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/ outputs/
+          git add outputs/
           if git diff --staged --quiet; then
-            echo "No changes to commit"
+            echo "No changes to commit."
           else
-            git commit -m "chore: generate frame and stamp product images"
+            git commit -m "Update stamped product images"
             git push
           fi
